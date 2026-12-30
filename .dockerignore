@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+.git
+**/.env*
+.audit-anchors
+coverage
+**/__tests__
+*.log

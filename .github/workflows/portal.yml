@@ -1,0 +1,28 @@
+name: Portal
+on:
+  push:
+    branches: [main]
+    paths: ['apps/**', 'scripts/**', 'Dockerfile', '.dockerignore', 'package*.json', '.github/workflows/portal.yml']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: docker build -t medcore-demo .
+      - name: Test desktop and mobile with a real replica set and Redis
+        run: |
+          docker run --name portal -d --memory=512m -p 127.0.0.1:10000:10000 medcore-demo
+          trap 'docker logs portal | tail -50' EXIT
+          python3 -m venv "$RUNNER_TEMP/browser"
+          "$RUNNER_TEMP/browser/bin/pip" install --quiet playwright==1.55.0
+          curl --retry 65 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:10000/health
+          "$RUNNER_TEMP/browser/bin/python" scripts/demo-test.py
+          docker stats --no-stream portal
