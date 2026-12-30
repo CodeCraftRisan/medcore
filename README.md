@@ -1,11 +1,33 @@
 # MedCore
 
+**[Open the live demo ↗](https://medcore-risan.onrender.com)** · [Patient & doctor UI](apps/web/src/index.ts) · [Portal tests](scripts/demo-test.py) · [Docker workflow](https://github.com/CodeCraftRisan/medcore/actions/workflows/portal.yml)
+
 [![Integration tests](https://github.com/CodeCraftRisan/medcore/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CodeCraftRisan/medcore/actions/workflows/ci.yml)
 
 **TypeScript · Express · MongoDB · Redis · BullMQ**  
 [Booking tests](apps/api/src/__tests__/booking.concurrency.test.ts) · [Payment tests](apps/api/src/__tests__/payment.webhook.test.ts) · [Architecture](#architecture) · [Measurements](#measured-results)
 
 MedCore is a fault-tolerant distributed booking engine that keeps appointment slots consistent under contention and recovers payments after service or webhook failures.
+
+## Explore the appointment portal
+
+The demo uses one-click sample accounts. No registration, personal information or card is required. The free host can take about a minute to wake up.
+
+1. **Enter as patient** (Maya Khan). Choose Dr. Farah Noor, select a time and reserve it for ten minutes.
+2. Select **Simulate decline**, then **Simulate success**. Open Payments to inspect the outcome.
+3. Switch to **Doctor portal**. Look for Maya in the appointment list. In Availability, publish a new 30-minute slot. Use the doctor menu to inspect the other schedules.
+4. Switch back to Patient portal. Cancel the visit and check that the time is available again. **End session** starts over.
+
+All times use Asia/Dhaka and fees are displayed in BDT. The portal creates fictional identities for each demo session, valid for up to an hour or until restart. The session key stays in tab storage. Anyone using that demo can switch perspectives within their own sample workspace. Never enter real patient data or use this image for a clinic.
+
+### Run the same demo locally
+
+```sh
+docker build -t medcore-demo .
+docker run --rm -p 127.0.0.1:10000:10000 medcore-demo
+```
+
+Open [localhost:10000](http://localhost:10000). The image starts a disposable single-node MongoDB replica set and Redis on loopback. It reuses the booking and cancellation routes, the local payment intent provider and the transactional confirmation service. The simulation bypasses external Stripe delivery and never transfers money. The separate API and worker setup below includes webhook verification and reconciliation tests.
 
 ## Quickstart
 
@@ -169,4 +191,4 @@ Alternatively set `TOKENS_FILE` to a JSON array of patient JWTs. k6 checks HTTP 
 - [ADR 004 · Tamper-evident audit chain](docs/adr/004-tamper-evident-audit-chain.md)
 - [STRIDE threat model and GDPR/security notes](docs/threat-model.md)
 
-The web workspace is a scaffold, and the integration suite uses the local Stripe provider. Deployment needs independently protected anchor storage and application secrets, TLS, and network access controls.
+The web workspace targets the isolated demo server. The integration suite uses the local Stripe provider. Deployment needs independently protected anchor storage and application secrets, TLS, and network access controls.
