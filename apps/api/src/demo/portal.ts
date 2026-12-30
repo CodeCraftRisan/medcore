@@ -229,7 +229,7 @@ export function portal() {
         startAt: new Date(start),
         endAt: new Date(start + halfHour),
       });
-      res.sendStatus(201);
+      res.status(201).json({ created: true });
     } catch (err) {
       if (
         err instanceof mongoose.mongo.MongoServerError &&

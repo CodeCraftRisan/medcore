@@ -320,6 +320,7 @@ async function act(action: string, id = "") {
   if (busy) return;
   busy = true;
   root.setAttribute("inert", "");
+  root.setAttribute("aria-busy", "true");
   error = message = "";
   try {
     switch (action) {
@@ -439,6 +440,7 @@ async function act(action: string, id = "") {
   } finally {
     busy = false;
     root.removeAttribute("inert");
+    root.removeAttribute("aria-busy");
     render();
   }
 }

@@ -816,3 +816,11 @@ dialog select {
     font-size: 11px;
   }
 }
+#root[aria-busy="true"]::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 4px;
+  z-index: 10;
+  background: linear-gradient(90deg,#0cb299,#044858,#0cb299);
+}
