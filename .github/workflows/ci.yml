@@ -37,6 +37,7 @@ jobs:
         run: |
           export JWT_ACCESS_SECRET="$(openssl rand -hex 32)"
           npm test
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then npm run test:showcase; fi
 
       - name: Show service logs on failure
         if: failure()

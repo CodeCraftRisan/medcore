@@ -1,5 +1,10 @@
 # MedCore
 
+[![Integration tests](https://github.com/CodeCraftRisan/medcore/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CodeCraftRisan/medcore/actions/workflows/ci.yml)
+
+**TypeScript · Express · MongoDB · Redis · BullMQ**  
+[Booking tests](apps/api/src/__tests__/booking.concurrency.test.ts) · [Payment tests](apps/api/src/__tests__/payment.webhook.test.ts) · [Architecture](#architecture) · [Measurements](#measured-results)
+
 MedCore is a fault-tolerant distributed booking engine that keeps appointment slots consistent under contention and recovers payments after service or webhook failures.
 
 ## Quickstart
@@ -11,6 +16,25 @@ npm run quickstart
 ```
 
 The command prepares a local `.env`, starts healthy MongoDB 7 (`rs0`) and Redis 7 containers, installs locked dependencies, and runs the integration suite. It generates local secrets when needed. The Redis kill test starts and destroys a separate disposable Redis container.
+
+## Try the booking and payment scenarios
+
+After quickstart, leave the disposable local containers running. In a development checkout with a test database, run these two suites in isolation. They use a local payment provider. No live Stripe account is needed.
+
+```sh
+npm run test:showcase
+```
+
+| Scenario | What the tests check |
+| --- | --- |
+| 100 patients request one slot | A single appointment wins. A second case exercises 50 requests when Redis SET fails. |
+| A client retries its request | An identical retry replays the original 201 response. A changed body with the same key is rejected. |
+| A payment notification arrives twice | Concurrent deliveries of one event are deduplicated. |
+| A payment arrives after expiry | The refund can be retried without changing the released slot. |
+
+These are correctness checks. See [measured results](#measured-results) for throughput and latency.
+
+## Run the services
 
 To run the API and the worker after setup, use separate terminals.
 
