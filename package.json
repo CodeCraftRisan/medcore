@@ -16,6 +16,7 @@
     "dev": "npm run dev --workspace @medcore/api",
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
+    "test:showcase": "npm run test --workspace @medcore/api -- booking.concurrency.test.ts payment.webhook.test.ts --reporter=verbose",
     "benchmark": "tsx loadtest/benchmark-research.ts",
     "test:chaos": "npm run test --workspace @medcore/api -- chaos.and.scale.test.ts --disableConsoleIntercept",
     "quickstart": "node scripts/quickstart.mjs"
