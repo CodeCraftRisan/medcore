@@ -1024,8 +1024,7 @@ body:has(.welcome) {
   align-items: center;
 }
 .art img {
-  mix-blend-mode: multiply;
-  mask-image: linear-gradient(transparent, #000 9% 92%, transparent);
+  mask-image: radial-gradient(ellipse closest-side, #000 78%, transparent 100%);
 }
 .ecg {
   position: absolute;
