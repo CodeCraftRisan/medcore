@@ -105,19 +105,13 @@ const notice = () =>
       : "";
 function welcome() {
   root.innerHTML = `<main class="welcome"><header>${brand}<span class="pill">Interactive demo</span></header>
- <div class="intro"><section><small>APPOINTMENT PORTAL</small><h1>One visit.<br><em>Two perspectives.</em></h1>
- <p>Reserve a time as a patient, simulate checkout, then switch to the doctor’s schedule to see the same booking.</p>
+ <div class="intro"><section><small>APPOINTMENT PORTAL</small><h1>Your visit,<br><em>in one place.</em></h1>
+ <p>Book a consultation and try a payment, or open the doctor’s portal to manage the day’s schedule.</p>
  ${notice()}
  ${btn("patient", icon("person") + "<span>Enter as patient<sub>Maya Khan · Book a consultation</sub></span>" + icon("arrow"), "entry")}
  ${btn("doctor", icon("doctor") + "<span>Enter as doctor<sub>Dr. Farah Noor · Manage availability</sub></span>" + icon("arrow"), "entry alt")}
  </section>
- <aside class="poster" aria-hidden="true"><div class="orb"></div>
- <div class="mock"><div class="row"><b>${icon("calendar")} Clinic schedule</b><span class="dot">Live</span></div>
- <div class="week">${["M", "T", "W", "T", "F", "S", "S"].map((d, i) => `<div>${d}<strong>${i + 8}</strong></div>`).join("")}</div>
- <div class="slot"><i>FN</i><span><b>Dr. Farah Noor</b><sub>Cardiology · 30 min</sub></span>${icon("doctor")}</div>
- <div class="times"><b>9:00</b><b>10:00</b><b>11:30</b></div></div>
- <div class="ticket">${icon("check")}<span>Appointment confirmed<sub>Payment simulated</sub></span></div>
- </aside></div><footer>Fictional accounts only · No real payments or medical services · Sessions last up to one hour</footer></main>`;
+ <figure class="art" aria-hidden="true"><img src="/scene.webp" alt=""><svg class="ecg" viewBox="0 0 600 100"><path d="M0 60H90l11 -8 10 8h32l10 12 15 -64 14 86 15 -34h34q14 -25 29 0H600" /></svg></figure></div><footer>Fictional accounts only · No real payments or medical services · Sessions last up to one hour</footer></main>`;
 }
 function avatar(d: Doctor) {
   return `<i class="a${board.doctors.indexOf(d)}">${initials(d.name)}</i>`;
@@ -188,7 +182,7 @@ function content() {
  }</section>`;
   if (tab === 3) return directory();
   const next = confirmed[0];
-  return `<div class="hero"><div><small>${doctor ? "CLINIC SCHEDULE" : "PATIENT DASHBOARD"}</small><h2>Welcome, ${doctor ? board.name : board.name.split(" ")[0]}.</h2><p>${next ? "Next visit · " + date(slot(next.slotId).startAt) + " at " + time(slot(next.slotId).startAt) + " with " + (doctor ? next.patient : doc(next.doctorId).name) : "Choose a doctor and reserve your next visit."}</p>${btn(doctor ? "new" : "browse", icon("plus") + (doctor ? " Add availability" : " Book a visit"), "white")}</div>${icon("pulse")}</div>
+  return `<div class="hero"><div><small>${doctor ? "CLINIC SCHEDULE" : "PATIENT DASHBOARD"}</small><h2>Welcome, ${doctor ? board.name : board.name.split(" ")[0]}.</h2><p>${next ? "Next visit · " + date(slot(next.slotId).startAt) + " at " + time(slot(next.slotId).startAt) + " with " + (doctor ? next.patient : doc(next.doctorId).name) : "Choose a doctor and reserve your next visit."}</p>${btn(doctor ? "new" : "browse", icon("plus") + (doctor ? " Add availability" : " Book a visit"), "white")}</div><img src="/scene.webp" class="miniHeart" alt=""></div>
  <div class="cards metrics">${[
    ["calendar", confirmed.length, "Confirmed"],
    ["clock", pending.length, "Awaiting payment"],
